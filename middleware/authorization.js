@@ -1,0 +1,8 @@
+let accessroles=(...roles)=>(req,res,next)=>{
+   if(!roles.includes(req.users.role)){
+    return res.status(403).json({msg:"access denied"})
+    
+   }
+   next();
+}
+module.exports=accessroles
