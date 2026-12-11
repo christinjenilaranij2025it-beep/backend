@@ -8,6 +8,7 @@ require('dotenv').config()
 const connection = require('./config/db')
 const limiter=   require('./middleware/ratelimit')
 let global=require('./middleware/globalcatchers')
+const compression=require('compression')
 const app = express()
 const port = process.env.PORT||3000
 //MIDDLEWARE
@@ -18,6 +19,7 @@ app.use(limiter)
 app.use(helmet())
 app.use('/',productrouter)
 app.use('/api',userrouter)
+app.use(compression())
 app.use(global)
 
 app.get('/health',(req,res)=>{
